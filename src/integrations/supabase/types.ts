@@ -307,6 +307,152 @@ export type Database = {
         }
         Relationships: []
       }
+      capital_allocations: {
+        Row: {
+          amount: number
+          business_id: string | null
+          created_at: string
+          deployed_at: string | null
+          id: string
+          pool_id: string
+          purpose: string
+          recipient_name: string
+          recovered_amount: number
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          business_id?: string | null
+          created_at?: string
+          deployed_at?: string | null
+          id?: string
+          pool_id: string
+          purpose: string
+          recipient_name: string
+          recovered_amount?: number
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          business_id?: string | null
+          created_at?: string
+          deployed_at?: string | null
+          id?: string
+          pool_id?: string
+          purpose?: string
+          recipient_name?: string
+          recovered_amount?: number
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "capital_allocations_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "capital_allocations_pool_id_fkey"
+            columns: ["pool_id"]
+            isOneToOne: false
+            referencedRelation: "capital_pools"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      capital_outcomes: {
+        Row: {
+          allocation_id: string
+          created_at: string
+          evidence_status: string
+          id: string
+          kind: string
+          label: string
+          recorded_at: string
+          unit: string | null
+          user_id: string
+          value: number
+        }
+        Insert: {
+          allocation_id: string
+          created_at?: string
+          evidence_status?: string
+          id?: string
+          kind: string
+          label: string
+          recorded_at?: string
+          unit?: string | null
+          user_id: string
+          value?: number
+        }
+        Update: {
+          allocation_id?: string
+          created_at?: string
+          evidence_status?: string
+          id?: string
+          kind?: string
+          label?: string
+          recorded_at?: string
+          unit?: string | null
+          user_id?: string
+          value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "capital_outcomes_allocation_id_fkey"
+            columns: ["allocation_id"]
+            isOneToOne: false
+            referencedRelation: "capital_allocations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      capital_pools: {
+        Row: {
+          committed_amount: number
+          created_at: string
+          currency: string
+          id: string
+          name: string
+          source_name: string
+          source_type: string
+          thesis: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          committed_amount?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          name: string
+          source_name: string
+          source_type?: string
+          thesis?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          committed_amount?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          name?: string
+          source_name?: string
+          source_type?: string
+          thesis?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       chat_conversations: {
         Row: {
           created_at: string
