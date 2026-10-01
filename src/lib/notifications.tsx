@@ -37,8 +37,10 @@ export function useNotifications() {
   useEffect(() => {
     refresh();
     if (!user) return;
+    // Unique channel per hook instance: the header bell and the inbox page both
+    // subscribe, and reusing one name throws "cannot add callbacks after subscribe()".
     const ch = supabase
-      .channel(`notif-${user.id}`)
+      .channel(`notif-${user.id}-${Math.random().toString(36).slice(2)}`)
       .on(
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "notifications", filter: `user_id=eq.${user.id}` },
