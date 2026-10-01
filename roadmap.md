@@ -1,3 +1,4 @@
 # Roadmap
 - [x] Fix "Sanctum stuttered" crash on Notifications page
-- [ ] Advance platform per uploaded "Regenerative Capital OS" master prompt (scope to confirm with user)
+- [x] Capital Graph (pools → allocations → outcomes) at /capital-graph
+- [ ] Further phases of the Regenerative Capital OS prompt (Seven Agents, etc.) — awaiting user's pick

@@ -61,6 +61,11 @@ export function AtlasSidebar() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={isActive("/capital-graph")}>
+                  <Link to="/capital-graph"><TrendingUp className="h-4 w-4 text-gold" />{!collapsed && <span>Capital Graph</span>}</Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
                 <SidebarMenuButton asChild isActive={isActive("/opportunities")}>
                   <Link to="/opportunities">
                     <Search className={`h-4 w-4 ${!ent.can("funding_match") ? "text-muted-foreground" : "text-gold"}`} />
