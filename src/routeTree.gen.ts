@@ -14,6 +14,7 @@ import { Route as ApprovalsRouteImport } from './routes/approvals'
 import { Route as AuditRouteImport } from './routes/audit'
 import { Route as BusinessRouteImport } from './routes/business'
 import { Route as BusinessOsRouteImport } from './routes/business-os'
+import { Route as CapitalGraphRouteImport } from './routes/capital-graph'
 import { Route as CashflowRouteImport } from './routes/cashflow'
 import { Route as CfoRouteImport } from './routes/cfo'
 import { Route as CommunityRouteImport } from './routes/community'
@@ -74,6 +75,11 @@ const BusinessRoute = BusinessRouteImport.update({
 const BusinessOsRoute = BusinessOsRouteImport.update({
   id: '/business-os',
   path: '/business-os',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CapitalGraphRoute = CapitalGraphRouteImport.update({
+  id: '/capital-graph',
+  path: '/capital-graph',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CashflowRoute = CashflowRouteImport.update({
@@ -264,6 +270,7 @@ export interface FileRoutesByFullPath {
   '/audit': typeof AuditRoute
   '/business': typeof BusinessRoute
   '/business-os': typeof BusinessOsRoute
+  '/capital-graph': typeof CapitalGraphRoute
   '/cashflow': typeof CashflowRoute
   '/cfo': typeof CfoRoute
   '/community': typeof CommunityRoute
@@ -307,6 +314,7 @@ export interface FileRoutesByTo {
   '/audit': typeof AuditRoute
   '/business': typeof BusinessRoute
   '/business-os': typeof BusinessOsRoute
+  '/capital-graph': typeof CapitalGraphRoute
   '/cashflow': typeof CashflowRoute
   '/cfo': typeof CfoRoute
   '/community': typeof CommunityRoute
@@ -351,6 +359,7 @@ export interface FileRoutesById {
   '/audit': typeof AuditRoute
   '/business': typeof BusinessRoute
   '/business-os': typeof BusinessOsRoute
+  '/capital-graph': typeof CapitalGraphRoute
   '/cashflow': typeof CashflowRoute
   '/cfo': typeof CfoRoute
   '/community': typeof CommunityRoute
@@ -396,6 +405,7 @@ export interface FileRouteTypes {
     | '/audit'
     | '/business'
     | '/business-os'
+    | '/capital-graph'
     | '/cashflow'
     | '/cfo'
     | '/community'
@@ -439,6 +449,7 @@ export interface FileRouteTypes {
     | '/audit'
     | '/business'
     | '/business-os'
+    | '/capital-graph'
     | '/cashflow'
     | '/cfo'
     | '/community'
@@ -482,6 +493,7 @@ export interface FileRouteTypes {
     | '/audit'
     | '/business'
     | '/business-os'
+    | '/capital-graph'
     | '/cashflow'
     | '/cfo'
     | '/community'
@@ -526,6 +538,7 @@ export interface RootRouteChildren {
   AuditRoute: typeof AuditRoute
   BusinessRoute: typeof BusinessRoute
   BusinessOsRoute: typeof BusinessOsRoute
+  CapitalGraphRoute: typeof CapitalGraphRoute
   CashflowRoute: typeof CashflowRoute
   CfoRoute: typeof CfoRoute
   CommunityRoute: typeof CommunityRoute
@@ -599,6 +612,13 @@ declare module '@tanstack/react-router' {
       path: '/business-os'
       fullPath: '/business-os'
       preLoaderRoute: typeof BusinessOsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/capital-graph': {
+      id: '/capital-graph'
+      path: '/capital-graph'
+      fullPath: '/capital-graph'
+      preLoaderRoute: typeof CapitalGraphRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cashflow': {
@@ -862,6 +882,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuditRoute: AuditRoute,
   BusinessRoute: BusinessRoute,
   BusinessOsRoute: BusinessOsRoute,
+  CapitalGraphRoute: CapitalGraphRoute,
   CashflowRoute: CashflowRoute,
   CfoRoute: CfoRoute,
   CommunityRoute: CommunityRoute,
